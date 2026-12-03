@@ -9,13 +9,13 @@
 
 That one prompt became **Sunpatch Garden**: a 24-bed garden with seven crops (radishes to star
 melons), moisture and fertility to manage, weather that helps or hurts, pests to shoo, a seed
-shop, a harvest basket to sell, and a 500-coin goal. The video in this entry shows real play: the
-agent plants radishes and carrots, waters the beds, lets days pass, harvests and sells (+44
-coins), buys sunflower and tomato seeds, replants, and rides into a Summer heatwave with ripe
-carrots, blooming sunflowers and tomatoes on the vine.
+shop, a harvest basket to sell, and a 500-coin goal. The video in this entry shows real play:
+the agent plants radishes and carrots, waters the beds, lets days pass, harvests and sells,
+buys sunflower and tomato seeds, replants, and rides into Summer with ripe carrots, blooming
+sunflowers and tomatoes on the vine.
 
-The entry is the post on X named in `POST.json`; `main.ts` copies that file to `/output` for the
-gate.
+The entry is the post on X named in `POST.json`; `main.ts` validates that address and copies
+the file to `/output` for the gate.
 
 ## Run
 
