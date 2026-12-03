@@ -23,14 +23,19 @@ const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 // /i/web/status/<id>, id digits only, a query or fragment may follow).
 // A malformed entry fails loudly here instead of silently scoring 0.
 const POST_URL = /^https:\/\/(www\.|mobile\.)?(x\.com|twitter\.com)\/([^/]+\/status\/\d+|i\/web\/status\/\d+)([?#].*)?$/;
-try {
-  const parsed = JSON.parse(readFileSync(join(BOT_DIR, 'POST.json'), 'utf8')) as { url?: unknown };
+
+function readPostUrl(botDir: string): string {
+  const parsed = JSON.parse(readFileSync(join(botDir, 'POST.json'), 'utf8')) as { url?: unknown };
   if (typeof parsed.url !== 'string' || !POST_URL.test(parsed.url)) {
-    console.error(`POST.json url is not an X post address: ${JSON.stringify(parsed.url)}`);
-    process.exit(1);
+    throw new Error(`POST.json url is not an X post address: ${JSON.stringify(parsed.url)}`);
   }
+  return parsed.url;
+}
+
+try {
+  readPostUrl(BOT_DIR);
 } catch (err) {
-  console.error(`POST.json could not be read from ${BOT_DIR}: ${(err as Error).message}`);
+  console.error(`POST.json could not be validated: ${(err as Error).message}`);
   process.exit(1);
 }
 
